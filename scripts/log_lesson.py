@@ -9,11 +9,12 @@ long, suggest which low-value lessons to prune.
 
 Usage:
     python scripts/log_lesson.py \
-        --trigger "what you were doing" \
-        --mistake "what went wrong" \
-        --fix     "the correct action" \
-        --rule    "the one-line general rule" \
-        [--tags   "leakage,evaluation"]
+        --trigger  "what you were doing" \
+        --mistake  "what went wrong" \
+        --fix      "the correct action" \
+        --rule     "the one-line general rule" \
+        [--evidence "command, file, run id, issue, or correction that proved it"] \
+        [--tags    "leakage,evaluation"]
 
 Design goals: deterministic, dependency-free (stdlib only), human-editable output.
 """
@@ -39,7 +40,7 @@ HEADER_TEMPLATE = """# Lessons
 Rules learned from past mistakes. **Read this before every research task** (Step 0
 of `SKILL.md`). It exists so runs don't repeat known mistakes.
 
-Each entry: `date · trigger · mistake · fix · **rule** · [seen ×N]`.
+Each entry: `date · trigger · mistake · fix · evidence · **rule** · [seen ×N]`.
 Newest first. Keep under ~150 lines — prune stale, low-`seen` entries when full.
 Append with `python scripts/log_lesson.py` (it dedupes and counts for you).
 
@@ -119,14 +120,16 @@ def bump_seen(content: str, header_span, new_seen: int) -> str:
     return content[:start] + header + content[end:]
 
 
-def build_entry(trigger, mistake, fix, rule, tags) -> str:
+def build_entry(trigger, mistake, fix, rule, evidence, tags) -> str:
     today = dt.date.today().isoformat()
     tagline = f" · tags: {tags}" if tags else ""
+    evidence_line = f"- **Evidence:** {evidence}\n" if evidence else ""
     return (
         f"### {today} · [seen ×1]{tagline}\n"
         f"- **Trigger:** {trigger}\n"
         f"- **Mistake:** {mistake}\n"
         f"- **Fix:** {fix}\n"
+        f"{evidence_line}"
         f"- **Rule:** {rule}\n"
     )
 
@@ -145,6 +148,7 @@ def main() -> int:
     ap.add_argument("--mistake", required=True)
     ap.add_argument("--fix", required=True)
     ap.add_argument("--rule", required=True)
+    ap.add_argument("--evidence", default="", help="Command, file, run id, issue, correction, or artifact that proved the lesson")
     ap.add_argument("--tags", default="")
     args = ap.parse_args()
 
@@ -177,7 +181,7 @@ def main() -> int:
                   f"graduate into SKILL.md's Operating principles (or the relevant "
                   f"reference file). Do this with the user's ok, then note it here.")
     else:
-        entry = build_entry(args.trigger, args.mistake, args.fix, args.rule, args.tags)
+        entry = build_entry(args.trigger, args.mistake, args.fix, args.rule, args.evidence, args.tags)
         content = insert_newest_first(content, entry)
         LESSONS.write_text(content, encoding="utf-8")
         print("New lesson logged:\n  " + args.rule)

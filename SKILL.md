@@ -177,13 +177,17 @@ Run the helper — it dedupes, timestamps, and flags recurring lessons for you:
 python scripts/log_lesson.py \
   --trigger "what you were doing when it went wrong" \
   --mistake "what you did / assumed that was wrong" \
-  --fix     "what the correct action was" \
-  --rule    "the one-line general rule to follow next time" \
-  --tags    "leakage,evaluation"     # optional
+  --fix      "what the correct action was" \
+  --rule     "the one-line general rule to follow next time" \
+  --evidence "command, file, run id, issue, or correction that proved it" \
+  --tags     "leakage,evaluation"     # optional
 ```
 
 If Python isn't available, append the same fields by hand to `LESSONS.md` using
-the entry format shown at the top of that file.
+the entry format shown at the top of that file. Include an evidence pointer when
+you can: a command output, run id, diff, file path, reviewer correction, issue,
+or reproduced failure that proves the lesson was learned from reality rather
+than from vibe.
 
 `LESSONS.md` template (create it if missing):
 
@@ -191,7 +195,7 @@ the entry format shown at the top of that file.
 # Lessons
 
 Rules learned from past mistakes. Read before every research task (Step 0).
-Each entry: date · trigger · mistake · fix · **rule** · [seen ×N].
+Each entry: date · trigger · mistake · fix · evidence · **rule** · [seen ×N].
 
 <!-- newest first -->
 ```
@@ -204,7 +208,9 @@ Each entry: date · trigger · mistake · fix · **rule** · [seen ×N].
 - **Promotion:** when `log_lesson.py` reports a rule has been `seen ×3` or more,
   it's no longer a footnote — promote it into the **Operating principles** or the
   relevant `references/` file (with the user's ok), and note it in `LESSONS.md`.
-  Persistent lessons graduate into first-class instructions.
+  Before promotion, check that the repeated lesson has evidence attached in at
+  least one entry. Persistent lessons graduate into first-class instructions only
+  when there is a real correction, run, diff, or review behind them.
 - **Pruning:** keep `LESSONS.md` under ~150 lines. When it's full, the script
   tells you which stale, low-`seen` lessons to drop. A lesson log nobody reads
   because it's 900 lines long has failed at its job.
