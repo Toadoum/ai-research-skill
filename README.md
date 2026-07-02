@@ -42,7 +42,7 @@ This skill encodes the discipline that catches those failures **before** they co
 Clone it, then drop it where your agent looks for skills:
 
 ```bash
-git clone https://github.com/<your-username>/ai-research-skill.git
+git clone https://github.com/Toadoum/ai-research-skill.git
 ```
 
 <details open>
