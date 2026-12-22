@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Questions & ideas
+    url: https://github.com/Toadoum/ai-research-skill/discussions
+    about: Ask a question or propose a bigger change before opening a PR.

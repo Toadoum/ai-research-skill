@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile scripts (syntax check)
+        run: python -m compileall -q scripts tests
+
+      - name: Run tests (stdlib only — no install step)
+        run: python -m unittest discover -s tests -v
+
+      - name: Lessons log stays under the cap
+        run: |
+          lines=$(wc -l < LESSONS.md)
+          echo "LESSONS.md is $lines lines"
+          if [ "$lines" -gt 150 ]; then
+            echo "::error::LESSONS.md exceeds 150 lines — promote recurring rules into SKILL.md and prune."
+            exit 1
+          fi

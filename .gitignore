@@ -1,0 +1,15 @@
+# Experiment output scaffolded by scripts/new_experiment.py — not part of the skill
+experiments/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

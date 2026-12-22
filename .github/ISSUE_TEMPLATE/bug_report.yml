@@ -1,0 +1,30 @@
+name: "🐛 Bug report"
+description: "Something in the skill or its scripts didn't work."
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which agent / tool
+      placeholder: "Claude Code / Codex / OpenClaw / other"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12 (output of `python --version`)"
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected vs what happened
+    validations:
+      required: true

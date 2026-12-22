@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "AI Research Skill: a self-improving research agent for Claude, Codex & OpenClaw"
+message: "If you use this skill in your research workflow, please cite it."
+type: software
+authors:
+  - family-names: "Toadoum Sari"
+    given-names: "Sakayo"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add your ORCID here
+repository-code: "https://github.com/Toadoum/ai-research-skill"
+url: "https://github.com/Toadoum/ai-research-skill"
+abstract: >-
+  A portable SKILL.md that guides AI coding agents through the full ML/AI
+  research loop — framing a testable hypothesis, literature review, reproducing
+  baselines, designing leak-free experiments, tracking runs, analyzing results
+  honestly, and writing up. It is recursive: when the agent makes and corrects a
+  mistake, it records the lesson so the skill improves over time. Compatible with
+  Claude, OpenAI Codex, and OpenClaw.
+keywords:
+  - "ai research"
+  - "machine learning"
+  - "claude skill"
+  - "SKILL.md"
+  - "codex"
+  - "openclaw"
+  - "self-improving agent"
+  - "reproducibility"
+  - "data leakage"
+  - "LLM agents"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-22"

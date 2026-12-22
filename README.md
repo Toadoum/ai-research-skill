@@ -6,6 +6,7 @@
 
 Hypothesis → literature review → reproduce baseline → leak-free experiments → honest analysis → paper. Works with [Claude](https://claude.ai) / Claude Code, [OpenAI Codex](https://openai.com), and [OpenClaw](https://github.com/openclaw/openclaw). Recursive by design: it logs its own mistakes as rules so it never repeats them.
 
+[![CI](https://github.com/Toadoum/ai-research-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Toadoum/ai-research-skill/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skill format](https://img.shields.io/badge/format-SKILL.md-8A2BE2.svg)](SKILL.md)
 [![Works with Claude](https://img.shields.io/badge/Claude-compatible-D97757.svg)](#quickstart)
@@ -110,9 +111,20 @@ ai-research-skill/
 
 ## Contributing
 
-PRs welcome — especially new `LESSONS.md` entries from real research mistakes
-(that's the whole point), new reference playbooks, and adapters for more agents.
-Open an issue with the failure mode you hit and the rule that fixes it.
+The skill improves by collecting **lessons** — real research mistakes turned into
+one-line rules. That's the growth engine: a mistake you hit once saves everyone
+who installs the skill from hitting it.
+
+- 📘 **[Contribute a lesson](../../issues/new?template=new-lesson.yml)** (a short form) — the single most useful thing you can do.
+- 🐛 [Report a bug](../../issues/new?template=bug_report.yml)
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for reference-playbook edits and new tool adapters.
+
+Tests are standard-library only — `python -m unittest discover -s tests -v`, nothing to install.
+
+## Citing
+
+If this helps your research workflow, cite it via the **“Cite this repository”**
+button on GitHub (backed by [CITATION.cff](CITATION.cff)).
 
 ## Keywords
 
@@ -125,6 +137,10 @@ research workflow · NLP research · research reproducibility.
 ## License
 
 [MIT](LICENSE) — use it, fork it, ship it.
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Toadoum/ai-research-skill&type=Date)](https://star-history.com/#Toadoum/ai-research-skill&Date)
 
 <div align="center">
 
