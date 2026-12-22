@@ -1,0 +1,56 @@
+name: "📘 New lesson"
+description: "Propose a research-mistake-turned-rule for the self-improving lesson log."
+title: "[lesson]: "
+labels: ["lesson"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A lesson is a real research mistake turned into a one-line rule. If you
+        hit it once, this saves everyone who installs the skill from hitting it.
+        Lessons must generalize and must be honest — anything that would hide,
+        fabricate, or cherry-pick results will be declined.
+  - type: input
+    id: trigger
+    attributes:
+      label: Trigger
+      description: What were you doing when it went wrong?
+      placeholder: "reported a gain from a single training run"
+    validations:
+      required: true
+  - type: input
+    id: mistake
+    attributes:
+      label: Mistake
+      description: What did you do or assume that was wrong?
+      placeholder: "claimed the method beats baseline from one seed"
+    validations:
+      required: true
+  - type: input
+    id: fix
+    attributes:
+      label: Fix
+      description: What was the correct action?
+      placeholder: "re-ran 3 seeds; the gain was inside the noise band"
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule (one line, generalizable)
+      description: The rule to follow next time.
+      placeholder: "no comparison claim without mean ± std over ≥3 seeds"
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (optional, comma-separated)
+      placeholder: "seeds, reproducibility"
+  - type: checkboxes
+    id: integrity
+    attributes:
+      label: Integrity check
+      options:
+        - label: "This rule does not involve hiding, fabricating, or cherry-picking results."
+          required: true

@@ -12,6 +12,7 @@ description: >-
   log: whenever you catch and correct a mistake, you record it so the skill gets
   better every time it runs.
 license: MIT
+version: 1.0.0
 ---
 
 # AI Research
@@ -150,6 +151,39 @@ too-good-to-be-true signal from principle 3. Do the ablations that isolate *why*
 **7. Write.** Every claim in the abstract must be backed by a number in a table.
 Include a reproducibility checklist (data, code, seeds, compute, hyperparameters).
 → [`references/paper-writing.md`](references/paper-writing.md)
+
+---
+
+## Worked example
+
+What a run looks like end to end, so the shape is clear.
+
+> **User:** "My new classifier gets 0.98 F1 on the test set — way above the 0.71
+> baseline in the paper. Help me write this up."
+
+A run of this skill does **not** start writing. It:
+
+1. **Reads `LESSONS.md`** (Step 0) and sees the rule: *a suddenly near-perfect
+   metric is a leakage alarm.*
+2. **Applies Operating principle #3** and runs the leakage audit from
+   `references/experiment-design.md` before trusting the number. It finds the
+   split was done *after* fitting the vectorizer on the full dataset — leakage.
+3. **Reports honestly:** "That 0.98 is almost certainly leakage, not a result.
+   Re-run with the vectorizer fit on train only; expect the real number near the
+   baseline. Let's confirm before writing anything."
+4. After the fix lands the honest number, it **logs the lesson** so the next run
+   checks sooner:
+   ```bash
+   python scripts/log_lesson.py \
+     --trigger "test F1 jumped far above the paper's baseline" \
+     --mistake "trusted the score; vectorizer was fit on the full dataset pre-split" \
+     --fix "fit the vectorizer on train only, re-split, re-ran" \
+     --rule "fit every transform on train only; split before you transform" \
+     --tags "leakage,preprocessing"
+   ```
+
+The user wanted a write-up and instead got saved from submitting a leaked result.
+That trade — slower now, not retracted later — is the whole point.
 
 ---
 
