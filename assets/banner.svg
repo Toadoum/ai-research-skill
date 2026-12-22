@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="AI Research Skill — a self-improving research agent for Claude, Codex and OpenClaw">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#141B33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <style>
+      .t { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+
+  <!-- recursion ring motif (self-improving loop) -->
+  <g transform="translate(1040,170)" fill="none" stroke="url(#accent)" opacity="0.9">
+    <circle r="96" stroke-width="2" opacity="0.25"/>
+    <circle r="72" stroke-width="10" stroke-dasharray="300 130" stroke-linecap="round" transform="rotate(-35)"/>
+    <path d="M 72 -6 L 90 0 L 72 14 Z" fill="url(#accent)" stroke="none" transform="rotate(32)"/>
+    <circle cx="0" cy="0" r="6" fill="#7DD3FC" stroke="none"/>
+    <circle cx="-72" cy="0" r="4" fill="#A78BFA" stroke="none" opacity="0.7"/>
+    <circle cx="51" cy="-51" r="4" fill="#7DD3FC" stroke="none" opacity="0.7"/>
+    <circle cx="0" cy="72" r="4" fill="#A78BFA" stroke="none" opacity="0.7"/>
+  </g>
+
+  <!-- kicker -->
+  <text class="t" x="64" y="78" fill="#7DD3FC" font-size="17" font-weight="700" letter-spacing="3">OPEN SOURCE · MIT · SELF-IMPROVING</text>
+
+  <!-- title -->
+  <text class="t" x="62" y="150" fill="#F2F5FB" font-size="68" font-weight="800">AI Research Skill</text>
+
+  <!-- accent rule -->
+  <rect x="64" y="172" width="150" height="5" rx="2.5" fill="url(#accent)"/>
+
+  <!-- subtitle -->
+  <text class="t" x="64" y="214" fill="#AEB7CE" font-size="25" font-weight="500">A self-improving research agent for Claude · Codex · OpenClaw</text>
+
+  <!-- stage chips -->
+  <g class="t" font-size="16" font-weight="600">
+    <!-- Frame -->
+    <rect x="64"  y="262" width="78"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="103" y="285" fill="#DCE3F4" text-anchor="middle">Frame</text>
+    <!-- Review -->
+    <rect x="152" y="262" width="86"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="195" y="285" fill="#DCE3F4" text-anchor="middle">Review</text>
+    <!-- Reproduce -->
+    <rect x="248" y="262" width="116" height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="306" y="285" fill="#DCE3F4" text-anchor="middle">Reproduce</text>
+    <!-- Design -->
+    <rect x="374" y="262" width="86"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="417" y="285" fill="#DCE3F4" text-anchor="middle">Design</text>
+    <!-- Run -->
+    <rect x="470" y="262" width="62"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="501" y="285" fill="#DCE3F4" text-anchor="middle">Run</text>
+    <!-- Analyze -->
+    <rect x="542" y="262" width="96"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="590" y="285" fill="#DCE3F4" text-anchor="middle">Analyze</text>
+    <!-- Write -->
+    <rect x="648" y="262" width="78"  height="36" rx="18" fill="#1C2440" stroke="#2E3A5E"/>
+    <text x="687" y="285" fill="#DCE3F4" text-anchor="middle">Write</text>
+  </g>
+</svg>
